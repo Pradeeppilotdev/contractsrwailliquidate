@@ -1,0 +1,45 @@
+{
+	"compiler": {
+		"version": "0.8.19+commit.7dd6d404"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"IpythStructs.sol": "PythStructs"
+		},
+		"evmVersion": "paris",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"IpythStructs.sol": {
+			"keccak256": "0x26b896eee7a436fee90c750fb85745f1a92dfc7cd4b2bb4a8077d2bd838da1dc",
+			"license": "Apache-2.0",
+			"urls": [
+				"bzz-raw://d18e510e16db28eb66ee5bc8365ea1cf8b6b599d64a47bab62c9b6dcc0f1377c",
+				"dweb:/ipfs/QmTTU18dUCBebRJPNZS5AS1r6vUtKETtdQSdNxkp1KXf8u"
+			]
+		}
+	},
+	"version": 1
+}

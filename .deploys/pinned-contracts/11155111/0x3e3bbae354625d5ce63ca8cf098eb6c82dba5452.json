@@ -1,0 +1,32 @@
+{
+  "name": "ZKVerifier",
+  "address": "0x3e3bbae354625d5ce63ca8cf098eb6c82dba5452",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "bytes",
+          "name": "proof",
+          "type": "bytes"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "documentHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "verifyProof",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    }
+  ],
+  "filePath": "RWA real time feed/ZKVerifier.sol",
+  "pinnedAt": 1758971819812
+}

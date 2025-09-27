@@ -1,0 +1,923 @@
+{
+	"id": "6518f45045fe70b36c51a695b15aa5d5",
+	"_format": "hh-sol-build-info-1",
+	"solcVersion": "0.8.19",
+	"solcLongVersion": "0.8.19+commit.7dd6d404",
+	"input": {
+		"language": "Solidity",
+		"sources": {
+			"IpythStructs.sol": {
+				"content": "// SPDX-License-Identifier: Apache-2.0\r\npragma solidity ^0.8.0;\r\n\r\ncontract PythStructs {\r\n    // A price with a degree of uncertainty, represented as a price +- a confidence interval.\r\n    //\r\n    // The confidence interval roughly corresponds to the standard error of a normal distribution.\r\n    // Both the price and confidence are stored in a fixed-point numeric representation,\r\n    // `x * (10^expo)`, where `expo` is the exponent.\r\n    //\r\n    // Please refer to the documentation at https://docs.pyth.network/documentation/pythnet-price-feeds/best-practices for how\r\n    // to how this price safely.\r\n    struct Price {\r\n        // Price\r\n        int64 price;\r\n        // Confidence interval around the price\r\n        uint64 conf;\r\n        // Price exponent\r\n        int32 expo;\r\n        // Unix timestamp describing when the price was published\r\n        uint publishTime;\r\n    }\r\n\r\n    // PriceFeed represents a current aggregate price from pyth publisher feeds.\r\n    struct PriceFeed {\r\n        // The price ID.\r\n        bytes32 id;\r\n        // Latest available price\r\n        Price price;\r\n        // Latest available exponentially-weighted moving average price\r\n        Price emaPrice;\r\n    }\r\n\r\n    struct TwapPriceFeed {\r\n        // The price ID.\r\n        bytes32 id;\r\n        // Start time of the TWAP\r\n        uint64 startTime;\r\n        // End time of the TWAP\r\n        uint64 endTime;\r\n        // TWAP price\r\n        Price twap;\r\n        // Down slot ratio represents the ratio of price feed updates that were missed or unavailable\r\n        // during the TWAP period, expressed as a fixed-point number between 0 and 1e6 (100%).\r\n        // For example:\r\n        //   - 0 means all price updates were available\r\n        //   - 500_000 means 50% of updates were missed\r\n        //   - 1_000_000 means all updates were missed\r\n        // This can be used to assess the quality/reliability of the TWAP calculation.\r\n        // Applications should define a maximum acceptable ratio (e.g. 100000 for 10%)\r\n        // and revert if downSlotsRatio exceeds it.\r\n        uint32 downSlotsRatio;\r\n    }\r\n\r\n    // Information used to calculate time-weighted average prices (TWAP)\r\n    struct TwapPriceInfo {\r\n        // slot 1\r\n        int128 cumulativePrice;\r\n        uint128 cumulativeConf;\r\n        // slot 2\r\n        uint64 numDownSlots;\r\n        uint64 publishSlot;\r\n        uint64 publishTime;\r\n        uint64 prevPublishTime;\r\n        // slot 3\r\n        int32 expo;\r\n    }\r\n}"
+			}
+		},
+		"settings": {
+			"optimizer": {
+				"enabled": false,
+				"runs": 200
+			},
+			"outputSelection": {
+				"*": {
+					"": [
+						"ast"
+					],
+					"*": [
+						"abi",
+						"metadata",
+						"devdoc",
+						"userdoc",
+						"storageLayout",
+						"evm.legacyAssembly",
+						"evm.bytecode",
+						"evm.deployedBytecode",
+						"evm.methodIdentifiers",
+						"evm.gasEstimates",
+						"evm.assembly"
+					]
+				}
+			},
+			"remappings": []
+		}
+	},
+	"output": {
+		"contracts": {
+			"IpythStructs.sol": {
+				"PythStructs": {
+					"abi": [],
+					"devdoc": {
+						"kind": "dev",
+						"methods": {},
+						"version": 1
+					},
+					"evm": {
+						"assembly": "    /* \"IpythStructs.sol\":67:2486  contract PythStructs {... */\n  mstore(0x40, 0x80)\n  callvalue\n  dup1\n  iszero\n  tag_1\n  jumpi\n  0x00\n  dup1\n  revert\ntag_1:\n  pop\n  dataSize(sub_0)\n  dup1\n  dataOffset(sub_0)\n  0x00\n  codecopy\n  0x00\n  return\nstop\n\nsub_0: assembly {\n        /* \"IpythStructs.sol\":67:2486  contract PythStructs {... */\n      mstore(0x40, 0x80)\n      0x00\n      dup1\n      revert\n\n    auxdata: 0xa264697066735822122084a055fb90e1e5d6bb8a1b3bda38a14a3dcfc713cd657f9cbdb16e429c2852c764736f6c63430008130033\n}\n",
+						"bytecode": {
+							"functionDebugData": {},
+							"generatedSources": [],
+							"linkReferences": {},
+							"object": "6080604052348015600f57600080fd5b50603f80601d6000396000f3fe6080604052600080fdfea264697066735822122084a055fb90e1e5d6bb8a1b3bda38a14a3dcfc713cd657f9cbdb16e429c2852c764736f6c63430008130033",
+							"opcodes": "PUSH1 0x80 PUSH1 0x40 MSTORE CALLVALUE DUP1 ISZERO PUSH1 0xF JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH1 0x3F DUP1 PUSH1 0x1D PUSH1 0x0 CODECOPY PUSH1 0x0 RETURN INVALID PUSH1 0x80 PUSH1 0x40 MSTORE PUSH1 0x0 DUP1 REVERT INVALID LOG2 PUSH5 0x6970667358 0x22 SLT KECCAK256 DUP5 LOG0 SSTORE 0xFB SWAP1 0xE1 0xE5 0xD6 0xBB DUP11 SHL EXTCODESIZE 0xDA CODESIZE LOG1 0x4A RETURNDATASIZE 0xCF 0xC7 SGT 0xCD PUSH6 0x7F9CBDB16E42 SWAP13 0x28 MSTORE 0xC7 PUSH5 0x736F6C6343 STOP ADDMOD SGT STOP CALLER ",
+							"sourceMap": "67:2419:0:-:0;;;;;;;;;;;;;;;;;;;"
+						},
+						"deployedBytecode": {
+							"functionDebugData": {},
+							"generatedSources": [],
+							"immutableReferences": {},
+							"linkReferences": {},
+							"object": "6080604052600080fdfea264697066735822122084a055fb90e1e5d6bb8a1b3bda38a14a3dcfc713cd657f9cbdb16e429c2852c764736f6c63430008130033",
+							"opcodes": "PUSH1 0x80 PUSH1 0x40 MSTORE PUSH1 0x0 DUP1 REVERT INVALID LOG2 PUSH5 0x6970667358 0x22 SLT KECCAK256 DUP5 LOG0 SSTORE 0xFB SWAP1 0xE1 0xE5 0xD6 0xBB DUP11 SHL EXTCODESIZE 0xDA CODESIZE LOG1 0x4A RETURNDATASIZE 0xCF 0xC7 SGT 0xCD PUSH6 0x7F9CBDB16E42 SWAP13 0x28 MSTORE 0xC7 PUSH5 0x736F6C6343 STOP ADDMOD SGT STOP CALLER ",
+							"sourceMap": "67:2419:0:-:0;;;;;"
+						},
+						"gasEstimates": {
+							"creation": {
+								"codeDepositCost": "12600",
+								"executionCost": "66",
+								"totalCost": "12666"
+							}
+						},
+						"legacyAssembly": {
+							".code": [
+								{
+									"begin": 67,
+									"end": 2486,
+									"name": "PUSH",
+									"source": 0,
+									"value": "80"
+								},
+								{
+									"begin": 67,
+									"end": 2486,
+									"name": "PUSH",
+									"source": 0,
+									"value": "40"
+								},
+								{
+									"begin": 67,
+									"end": 2486,
+									"name": "MSTORE",
+									"source": 0
+								},
+								{
+									"begin": 67,
+									"end": 2486,
+									"name": "CALLVALUE",
+									"source": 0
+								},
+								{
+									"begin": 67,
+									"end": 2486,
+									"name": "DUP1",
+									"source": 0
+								},
+								{
+									"begin": 67,
+									"end": 2486,
+									"name": "ISZERO",
+									"source": 0
+								},
+								{
+									"begin": 67,
+									"end": 2486,
+									"name": "PUSH [tag]",
+									"source": 0,
+									"value": "1"
+								},
+								{
+									"begin": 67,
+									"end": 2486,
+									"name": "JUMPI",
+									"source": 0
+								},
+								{
+									"begin": 67,
+									"end": 2486,
+									"name": "PUSH",
+									"source": 0,
+									"value": "0"
+								},
+								{
+									"begin": 67,
+									"end": 2486,
+									"name": "DUP1",
+									"source": 0
+								},
+								{
+									"begin": 67,
+									"end": 2486,
+									"name": "REVERT",
+									"source": 0
+								},
+								{
+									"begin": 67,
+									"end": 2486,
+									"name": "tag",
+									"source": 0,
+									"value": "1"
+								},
+								{
+									"begin": 67,
+									"end": 2486,
+									"name": "JUMPDEST",
+									"source": 0
+								},
+								{
+									"begin": 67,
+									"end": 2486,
+									"name": "POP",
+									"source": 0
+								},
+								{
+									"begin": 67,
+									"end": 2486,
+									"name": "PUSH #[$]",
+									"source": 0,
+									"value": "0000000000000000000000000000000000000000000000000000000000000000"
+								},
+								{
+									"begin": 67,
+									"end": 2486,
+									"name": "DUP1",
+									"source": 0
+								},
+								{
+									"begin": 67,
+									"end": 2486,
+									"name": "PUSH [$]",
+									"source": 0,
+									"value": "0000000000000000000000000000000000000000000000000000000000000000"
+								},
+								{
+									"begin": 67,
+									"end": 2486,
+									"name": "PUSH",
+									"source": 0,
+									"value": "0"
+								},
+								{
+									"begin": 67,
+									"end": 2486,
+									"name": "CODECOPY",
+									"source": 0
+								},
+								{
+									"begin": 67,
+									"end": 2486,
+									"name": "PUSH",
+									"source": 0,
+									"value": "0"
+								},
+								{
+									"begin": 67,
+									"end": 2486,
+									"name": "RETURN",
+									"source": 0
+								}
+							],
+							".data": {
+								"0": {
+									".auxdata": "a264697066735822122084a055fb90e1e5d6bb8a1b3bda38a14a3dcfc713cd657f9cbdb16e429c2852c764736f6c63430008130033",
+									".code": [
+										{
+											"begin": 67,
+											"end": 2486,
+											"name": "PUSH",
+											"source": 0,
+											"value": "80"
+										},
+										{
+											"begin": 67,
+											"end": 2486,
+											"name": "PUSH",
+											"source": 0,
+											"value": "40"
+										},
+										{
+											"begin": 67,
+											"end": 2486,
+											"name": "MSTORE",
+											"source": 0
+										},
+										{
+											"begin": 67,
+											"end": 2486,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 67,
+											"end": 2486,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 67,
+											"end": 2486,
+											"name": "REVERT",
+											"source": 0
+										}
+									]
+								}
+							},
+							"sourceList": [
+								"IpythStructs.sol",
+								"#utility.yul"
+							]
+						},
+						"methodIdentifiers": {}
+					},
+					"metadata": "{\"compiler\":{\"version\":\"0.8.19+commit.7dd6d404\"},\"language\":\"Solidity\",\"output\":{\"abi\":[],\"devdoc\":{\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"IpythStructs.sol\":\"PythStructs\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\"},\"optimizer\":{\"enabled\":false,\"runs\":200},\"remappings\":[]},\"sources\":{\"IpythStructs.sol\":{\"keccak256\":\"0x26b896eee7a436fee90c750fb85745f1a92dfc7cd4b2bb4a8077d2bd838da1dc\",\"license\":\"Apache-2.0\",\"urls\":[\"bzz-raw://d18e510e16db28eb66ee5bc8365ea1cf8b6b599d64a47bab62c9b6dcc0f1377c\",\"dweb:/ipfs/QmTTU18dUCBebRJPNZS5AS1r6vUtKETtdQSdNxkp1KXf8u\"]}},\"version\":1}",
+					"storageLayout": {
+						"storage": [],
+						"types": null
+					},
+					"userdoc": {
+						"kind": "user",
+						"methods": {},
+						"version": 1
+					}
+				}
+			}
+		},
+		"sources": {
+			"IpythStructs.sol": {
+				"ast": {
+					"absolutePath": "IpythStructs.sol",
+					"exportedSymbols": {
+						"PythStructs": [
+							47
+						]
+					},
+					"id": 48,
+					"license": "Apache-2.0",
+					"nodeType": "SourceUnit",
+					"nodes": [
+						{
+							"id": 1,
+							"literals": [
+								"solidity",
+								"^",
+								"0.8",
+								".0"
+							],
+							"nodeType": "PragmaDirective",
+							"src": "40:23:0"
+						},
+						{
+							"abstract": false,
+							"baseContracts": [],
+							"canonicalName": "PythStructs",
+							"contractDependencies": [],
+							"contractKind": "contract",
+							"fullyImplemented": true,
+							"id": 47,
+							"linearizedBaseContracts": [
+								47
+							],
+							"name": "PythStructs",
+							"nameLocation": "76:11:0",
+							"nodeType": "ContractDefinition",
+							"nodes": [
+								{
+									"canonicalName": "PythStructs.Price",
+									"id": 10,
+									"members": [
+										{
+											"constant": false,
+											"id": 3,
+											"mutability": "mutable",
+											"name": "price",
+											"nameLocation": "661:5:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 10,
+											"src": "655:11:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_int64",
+												"typeString": "int64"
+											},
+											"typeName": {
+												"id": 2,
+												"name": "int64",
+												"nodeType": "ElementaryTypeName",
+												"src": "655:5:0",
+												"typeDescriptions": {
+													"typeIdentifier": "t_int64",
+													"typeString": "int64"
+												}
+											},
+											"visibility": "internal"
+										},
+										{
+											"constant": false,
+											"id": 5,
+											"mutability": "mutable",
+											"name": "conf",
+											"nameLocation": "733:4:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 10,
+											"src": "726:11:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_uint64",
+												"typeString": "uint64"
+											},
+											"typeName": {
+												"id": 4,
+												"name": "uint64",
+												"nodeType": "ElementaryTypeName",
+												"src": "726:6:0",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint64",
+													"typeString": "uint64"
+												}
+											},
+											"visibility": "internal"
+										},
+										{
+											"constant": false,
+											"id": 7,
+											"mutability": "mutable",
+											"name": "expo",
+											"nameLocation": "781:4:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 10,
+											"src": "775:10:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_int32",
+												"typeString": "int32"
+											},
+											"typeName": {
+												"id": 6,
+												"name": "int32",
+												"nodeType": "ElementaryTypeName",
+												"src": "775:5:0",
+												"typeDescriptions": {
+													"typeIdentifier": "t_int32",
+													"typeString": "int32"
+												}
+											},
+											"visibility": "internal"
+										},
+										{
+											"constant": false,
+											"id": 9,
+											"mutability": "mutable",
+											"name": "publishTime",
+											"nameLocation": "868:11:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 10,
+											"src": "863:16:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_uint256",
+												"typeString": "uint256"
+											},
+											"typeName": {
+												"id": 8,
+												"name": "uint",
+												"nodeType": "ElementaryTypeName",
+												"src": "863:4:0",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint256",
+													"typeString": "uint256"
+												}
+											},
+											"visibility": "internal"
+										}
+									],
+									"name": "Price",
+									"nameLocation": "620:5:0",
+									"nodeType": "StructDefinition",
+									"scope": 47,
+									"src": "613:274:0",
+									"visibility": "public"
+								},
+								{
+									"canonicalName": "PythStructs.PriceFeed",
+									"id": 19,
+									"members": [
+										{
+											"constant": false,
+											"id": 12,
+											"mutability": "mutable",
+											"name": "id",
+											"nameLocation": "1039:2:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 19,
+											"src": "1031:10:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_bytes32",
+												"typeString": "bytes32"
+											},
+											"typeName": {
+												"id": 11,
+												"name": "bytes32",
+												"nodeType": "ElementaryTypeName",
+												"src": "1031:7:0",
+												"typeDescriptions": {
+													"typeIdentifier": "t_bytes32",
+													"typeString": "bytes32"
+												}
+											},
+											"visibility": "internal"
+										},
+										{
+											"constant": false,
+											"id": 15,
+											"mutability": "mutable",
+											"name": "price",
+											"nameLocation": "1093:5:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 19,
+											"src": "1087:11:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_struct$_Price_$10_storage_ptr",
+												"typeString": "struct PythStructs.Price"
+											},
+											"typeName": {
+												"id": 14,
+												"nodeType": "UserDefinedTypeName",
+												"pathNode": {
+													"id": 13,
+													"name": "Price",
+													"nameLocations": [
+														"1087:5:0"
+													],
+													"nodeType": "IdentifierPath",
+													"referencedDeclaration": 10,
+													"src": "1087:5:0"
+												},
+												"referencedDeclaration": 10,
+												"src": "1087:5:0",
+												"typeDescriptions": {
+													"typeIdentifier": "t_struct$_Price_$10_storage_ptr",
+													"typeString": "struct PythStructs.Price"
+												}
+											},
+											"visibility": "internal"
+										},
+										{
+											"constant": false,
+											"id": 18,
+											"mutability": "mutable",
+											"name": "emaPrice",
+											"nameLocation": "1188:8:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 19,
+											"src": "1182:14:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_struct$_Price_$10_storage_ptr",
+												"typeString": "struct PythStructs.Price"
+											},
+											"typeName": {
+												"id": 17,
+												"nodeType": "UserDefinedTypeName",
+												"pathNode": {
+													"id": 16,
+													"name": "Price",
+													"nameLocations": [
+														"1182:5:0"
+													],
+													"nodeType": "IdentifierPath",
+													"referencedDeclaration": 10,
+													"src": "1182:5:0"
+												},
+												"referencedDeclaration": 10,
+												"src": "1182:5:0",
+												"typeDescriptions": {
+													"typeIdentifier": "t_struct$_Price_$10_storage_ptr",
+													"typeString": "struct PythStructs.Price"
+												}
+											},
+											"visibility": "internal"
+										}
+									],
+									"name": "PriceFeed",
+									"nameLocation": "984:9:0",
+									"nodeType": "StructDefinition",
+									"scope": 47,
+									"src": "977:227:0",
+									"visibility": "public"
+								},
+								{
+									"canonicalName": "PythStructs.TwapPriceFeed",
+									"id": 31,
+									"members": [
+										{
+											"constant": false,
+											"id": 21,
+											"mutability": "mutable",
+											"name": "id",
+											"nameLocation": "1278:2:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 31,
+											"src": "1270:10:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_bytes32",
+												"typeString": "bytes32"
+											},
+											"typeName": {
+												"id": 20,
+												"name": "bytes32",
+												"nodeType": "ElementaryTypeName",
+												"src": "1270:7:0",
+												"typeDescriptions": {
+													"typeIdentifier": "t_bytes32",
+													"typeString": "bytes32"
+												}
+											},
+											"visibility": "internal"
+										},
+										{
+											"constant": false,
+											"id": 23,
+											"mutability": "mutable",
+											"name": "startTime",
+											"nameLocation": "1333:9:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 31,
+											"src": "1326:16:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_uint64",
+												"typeString": "uint64"
+											},
+											"typeName": {
+												"id": 22,
+												"name": "uint64",
+												"nodeType": "ElementaryTypeName",
+												"src": "1326:6:0",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint64",
+													"typeString": "uint64"
+												}
+											},
+											"visibility": "internal"
+										},
+										{
+											"constant": false,
+											"id": 25,
+											"mutability": "mutable",
+											"name": "endTime",
+											"nameLocation": "1393:7:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 31,
+											"src": "1386:14:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_uint64",
+												"typeString": "uint64"
+											},
+											"typeName": {
+												"id": 24,
+												"name": "uint64",
+												"nodeType": "ElementaryTypeName",
+												"src": "1386:6:0",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint64",
+													"typeString": "uint64"
+												}
+											},
+											"visibility": "internal"
+										},
+										{
+											"constant": false,
+											"id": 28,
+											"mutability": "mutable",
+											"name": "twap",
+											"nameLocation": "1440:4:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 31,
+											"src": "1434:10:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_struct$_Price_$10_storage_ptr",
+												"typeString": "struct PythStructs.Price"
+											},
+											"typeName": {
+												"id": 27,
+												"nodeType": "UserDefinedTypeName",
+												"pathNode": {
+													"id": 26,
+													"name": "Price",
+													"nameLocations": [
+														"1434:5:0"
+													],
+													"nodeType": "IdentifierPath",
+													"referencedDeclaration": 10,
+													"src": "1434:5:0"
+												},
+												"referencedDeclaration": 10,
+												"src": "1434:5:0",
+												"typeDescriptions": {
+													"typeIdentifier": "t_struct$_Price_$10_storage_ptr",
+													"typeString": "struct PythStructs.Price"
+												}
+											},
+											"visibility": "internal"
+										},
+										{
+											"constant": false,
+											"id": 30,
+											"mutability": "mutable",
+											"name": "downSlotsRatio",
+											"nameLocation": "2085:14:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 31,
+											"src": "2078:21:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_uint32",
+												"typeString": "uint32"
+											},
+											"typeName": {
+												"id": 29,
+												"name": "uint32",
+												"nodeType": "ElementaryTypeName",
+												"src": "2078:6:0",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint32",
+													"typeString": "uint32"
+												}
+											},
+											"visibility": "internal"
+										}
+									],
+									"name": "TwapPriceFeed",
+									"nameLocation": "1219:13:0",
+									"nodeType": "StructDefinition",
+									"scope": 47,
+									"src": "1212:895:0",
+									"visibility": "public"
+								},
+								{
+									"canonicalName": "PythStructs.TwapPriceInfo",
+									"id": 46,
+									"members": [
+										{
+											"constant": false,
+											"id": 33,
+											"mutability": "mutable",
+											"name": "cumulativePrice",
+											"nameLocation": "2247:15:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 46,
+											"src": "2240:22:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_int128",
+												"typeString": "int128"
+											},
+											"typeName": {
+												"id": 32,
+												"name": "int128",
+												"nodeType": "ElementaryTypeName",
+												"src": "2240:6:0",
+												"typeDescriptions": {
+													"typeIdentifier": "t_int128",
+													"typeString": "int128"
+												}
+											},
+											"visibility": "internal"
+										},
+										{
+											"constant": false,
+											"id": 35,
+											"mutability": "mutable",
+											"name": "cumulativeConf",
+											"nameLocation": "2281:14:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 46,
+											"src": "2273:22:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_uint128",
+												"typeString": "uint128"
+											},
+											"typeName": {
+												"id": 34,
+												"name": "uint128",
+												"nodeType": "ElementaryTypeName",
+												"src": "2273:7:0",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint128",
+													"typeString": "uint128"
+												}
+											},
+											"visibility": "internal"
+										},
+										{
+											"constant": false,
+											"id": 37,
+											"mutability": "mutable",
+											"name": "numDownSlots",
+											"nameLocation": "2332:12:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 46,
+											"src": "2325:19:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_uint64",
+												"typeString": "uint64"
+											},
+											"typeName": {
+												"id": 36,
+												"name": "uint64",
+												"nodeType": "ElementaryTypeName",
+												"src": "2325:6:0",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint64",
+													"typeString": "uint64"
+												}
+											},
+											"visibility": "internal"
+										},
+										{
+											"constant": false,
+											"id": 39,
+											"mutability": "mutable",
+											"name": "publishSlot",
+											"nameLocation": "2362:11:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 46,
+											"src": "2355:18:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_uint64",
+												"typeString": "uint64"
+											},
+											"typeName": {
+												"id": 38,
+												"name": "uint64",
+												"nodeType": "ElementaryTypeName",
+												"src": "2355:6:0",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint64",
+													"typeString": "uint64"
+												}
+											},
+											"visibility": "internal"
+										},
+										{
+											"constant": false,
+											"id": 41,
+											"mutability": "mutable",
+											"name": "publishTime",
+											"nameLocation": "2391:11:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 46,
+											"src": "2384:18:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_uint64",
+												"typeString": "uint64"
+											},
+											"typeName": {
+												"id": 40,
+												"name": "uint64",
+												"nodeType": "ElementaryTypeName",
+												"src": "2384:6:0",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint64",
+													"typeString": "uint64"
+												}
+											},
+											"visibility": "internal"
+										},
+										{
+											"constant": false,
+											"id": 43,
+											"mutability": "mutable",
+											"name": "prevPublishTime",
+											"nameLocation": "2420:15:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 46,
+											"src": "2413:22:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_uint64",
+												"typeString": "uint64"
+											},
+											"typeName": {
+												"id": 42,
+												"name": "uint64",
+												"nodeType": "ElementaryTypeName",
+												"src": "2413:6:0",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint64",
+													"typeString": "uint64"
+												}
+											},
+											"visibility": "internal"
+										},
+										{
+											"constant": false,
+											"id": 45,
+											"mutability": "mutable",
+											"name": "expo",
+											"nameLocation": "2471:4:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 46,
+											"src": "2465:10:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_int32",
+												"typeString": "int32"
+											},
+											"typeName": {
+												"id": 44,
+												"name": "int32",
+												"nodeType": "ElementaryTypeName",
+												"src": "2465:5:0",
+												"typeDescriptions": {
+													"typeIdentifier": "t_int32",
+													"typeString": "int32"
+												}
+											},
+											"visibility": "internal"
+										}
+									],
+									"name": "TwapPriceInfo",
+									"nameLocation": "2196:13:0",
+									"nodeType": "StructDefinition",
+									"scope": 47,
+									"src": "2189:294:0",
+									"visibility": "public"
+								}
+							],
+							"scope": 48,
+							"src": "67:2419:0",
+							"usedErrors": []
+						}
+					],
+					"src": "40:2446:0"
+				},
+				"id": 0
+			}
+		}
+	}
+}

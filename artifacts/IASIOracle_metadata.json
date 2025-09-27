@@ -1,0 +1,65 @@
+{
+	"compiler": {
+		"version": "0.8.19+commit.7dd6d404"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "assetSymbol",
+						"type": "string"
+					}
+				],
+				"name": "getPrice",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"IASIOracle.sol": "IASIOracle"
+		},
+		"evmVersion": "paris",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"IASIOracle.sol": {
+			"keccak256": "0xc04be0d80512c9cbcf813f99553e5b0093c39b1c3bd0e68b3873c9de23f37581",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://38dd7e55ba5f5b79f2be12b61dde04b98180f2fdfad1d11d8836d14c5bcba96d",
+				"dweb:/ipfs/QmbUQE3xxaKwdAmP1r3ocXeRXxhqECkWBFY9FGf6mpHVR2"
+			]
+		}
+	},
+	"version": 1
+}

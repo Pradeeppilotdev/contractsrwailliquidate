@@ -1,0 +1,926 @@
+{
+	"compiler": {
+		"version": "0.8.19+commit.7dd6d404"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "bytes32",
+						"name": "id",
+						"type": "bytes32"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint64",
+						"name": "publishTime",
+						"type": "uint64"
+					},
+					{
+						"indexed": false,
+						"internalType": "int64",
+						"name": "price",
+						"type": "int64"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint64",
+						"name": "conf",
+						"type": "uint64"
+					}
+				],
+				"name": "PriceFeedUpdate",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "bytes32",
+						"name": "id",
+						"type": "bytes32"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint64",
+						"name": "startTime",
+						"type": "uint64"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint64",
+						"name": "endTime",
+						"type": "uint64"
+					},
+					{
+						"indexed": false,
+						"internalType": "int64",
+						"name": "twapPrice",
+						"type": "int64"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint64",
+						"name": "twapConf",
+						"type": "uint64"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint32",
+						"name": "downSlotsRatio",
+						"type": "uint32"
+					}
+				],
+				"name": "TwapPriceFeedUpdate",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "id",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "uint256",
+						"name": "age",
+						"type": "uint256"
+					}
+				],
+				"name": "getEmaPriceNoOlderThan",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "int64",
+								"name": "price",
+								"type": "int64"
+							},
+							{
+								"internalType": "uint64",
+								"name": "conf",
+								"type": "uint64"
+							},
+							{
+								"internalType": "int32",
+								"name": "expo",
+								"type": "int32"
+							},
+							{
+								"internalType": "uint256",
+								"name": "publishTime",
+								"type": "uint256"
+							}
+						],
+						"internalType": "struct PythStructs.Price",
+						"name": "price",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "id",
+						"type": "bytes32"
+					}
+				],
+				"name": "getEmaPriceUnsafe",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "int64",
+								"name": "price",
+								"type": "int64"
+							},
+							{
+								"internalType": "uint64",
+								"name": "conf",
+								"type": "uint64"
+							},
+							{
+								"internalType": "int32",
+								"name": "expo",
+								"type": "int32"
+							},
+							{
+								"internalType": "uint256",
+								"name": "publishTime",
+								"type": "uint256"
+							}
+						],
+						"internalType": "struct PythStructs.Price",
+						"name": "price",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "id",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "uint256",
+						"name": "age",
+						"type": "uint256"
+					}
+				],
+				"name": "getPriceNoOlderThan",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "int64",
+								"name": "price",
+								"type": "int64"
+							},
+							{
+								"internalType": "uint64",
+								"name": "conf",
+								"type": "uint64"
+							},
+							{
+								"internalType": "int32",
+								"name": "expo",
+								"type": "int32"
+							},
+							{
+								"internalType": "uint256",
+								"name": "publishTime",
+								"type": "uint256"
+							}
+						],
+						"internalType": "struct PythStructs.Price",
+						"name": "price",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "id",
+						"type": "bytes32"
+					}
+				],
+				"name": "getPriceUnsafe",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "int64",
+								"name": "price",
+								"type": "int64"
+							},
+							{
+								"internalType": "uint64",
+								"name": "conf",
+								"type": "uint64"
+							},
+							{
+								"internalType": "int32",
+								"name": "expo",
+								"type": "int32"
+							},
+							{
+								"internalType": "uint256",
+								"name": "publishTime",
+								"type": "uint256"
+							}
+						],
+						"internalType": "struct PythStructs.Price",
+						"name": "price",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes[]",
+						"name": "updateData",
+						"type": "bytes[]"
+					}
+				],
+				"name": "getTwapUpdateFee",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "feeAmount",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes[]",
+						"name": "updateData",
+						"type": "bytes[]"
+					}
+				],
+				"name": "getUpdateFee",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "feeAmount",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes[]",
+						"name": "updateData",
+						"type": "bytes[]"
+					},
+					{
+						"internalType": "bytes32[]",
+						"name": "priceIds",
+						"type": "bytes32[]"
+					},
+					{
+						"internalType": "uint64",
+						"name": "minPublishTime",
+						"type": "uint64"
+					},
+					{
+						"internalType": "uint64",
+						"name": "maxPublishTime",
+						"type": "uint64"
+					}
+				],
+				"name": "parsePriceFeedUpdates",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "bytes32",
+								"name": "id",
+								"type": "bytes32"
+							},
+							{
+								"components": [
+									{
+										"internalType": "int64",
+										"name": "price",
+										"type": "int64"
+									},
+									{
+										"internalType": "uint64",
+										"name": "conf",
+										"type": "uint64"
+									},
+									{
+										"internalType": "int32",
+										"name": "expo",
+										"type": "int32"
+									},
+									{
+										"internalType": "uint256",
+										"name": "publishTime",
+										"type": "uint256"
+									}
+								],
+								"internalType": "struct PythStructs.Price",
+								"name": "price",
+								"type": "tuple"
+							},
+							{
+								"components": [
+									{
+										"internalType": "int64",
+										"name": "price",
+										"type": "int64"
+									},
+									{
+										"internalType": "uint64",
+										"name": "conf",
+										"type": "uint64"
+									},
+									{
+										"internalType": "int32",
+										"name": "expo",
+										"type": "int32"
+									},
+									{
+										"internalType": "uint256",
+										"name": "publishTime",
+										"type": "uint256"
+									}
+								],
+								"internalType": "struct PythStructs.Price",
+								"name": "emaPrice",
+								"type": "tuple"
+							}
+						],
+						"internalType": "struct PythStructs.PriceFeed[]",
+						"name": "priceFeeds",
+						"type": "tuple[]"
+					}
+				],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes[]",
+						"name": "updateData",
+						"type": "bytes[]"
+					},
+					{
+						"internalType": "bytes32[]",
+						"name": "priceIds",
+						"type": "bytes32[]"
+					},
+					{
+						"internalType": "uint64",
+						"name": "minPublishTime",
+						"type": "uint64"
+					},
+					{
+						"internalType": "uint64",
+						"name": "maxPublishTime",
+						"type": "uint64"
+					}
+				],
+				"name": "parsePriceFeedUpdatesUnique",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "bytes32",
+								"name": "id",
+								"type": "bytes32"
+							},
+							{
+								"components": [
+									{
+										"internalType": "int64",
+										"name": "price",
+										"type": "int64"
+									},
+									{
+										"internalType": "uint64",
+										"name": "conf",
+										"type": "uint64"
+									},
+									{
+										"internalType": "int32",
+										"name": "expo",
+										"type": "int32"
+									},
+									{
+										"internalType": "uint256",
+										"name": "publishTime",
+										"type": "uint256"
+									}
+								],
+								"internalType": "struct PythStructs.Price",
+								"name": "price",
+								"type": "tuple"
+							},
+							{
+								"components": [
+									{
+										"internalType": "int64",
+										"name": "price",
+										"type": "int64"
+									},
+									{
+										"internalType": "uint64",
+										"name": "conf",
+										"type": "uint64"
+									},
+									{
+										"internalType": "int32",
+										"name": "expo",
+										"type": "int32"
+									},
+									{
+										"internalType": "uint256",
+										"name": "publishTime",
+										"type": "uint256"
+									}
+								],
+								"internalType": "struct PythStructs.Price",
+								"name": "emaPrice",
+								"type": "tuple"
+							}
+						],
+						"internalType": "struct PythStructs.PriceFeed[]",
+						"name": "priceFeeds",
+						"type": "tuple[]"
+					}
+				],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes[]",
+						"name": "updateData",
+						"type": "bytes[]"
+					},
+					{
+						"internalType": "bytes32[]",
+						"name": "priceIds",
+						"type": "bytes32[]"
+					},
+					{
+						"internalType": "uint64",
+						"name": "minAllowedPublishTime",
+						"type": "uint64"
+					},
+					{
+						"internalType": "uint64",
+						"name": "maxAllowedPublishTime",
+						"type": "uint64"
+					},
+					{
+						"internalType": "bool",
+						"name": "checkUniqueness",
+						"type": "bool"
+					},
+					{
+						"internalType": "bool",
+						"name": "checkUpdateDataIsMinimal",
+						"type": "bool"
+					},
+					{
+						"internalType": "bool",
+						"name": "storeUpdatesIfFresh",
+						"type": "bool"
+					}
+				],
+				"name": "parsePriceFeedUpdatesWithConfig",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "bytes32",
+								"name": "id",
+								"type": "bytes32"
+							},
+							{
+								"components": [
+									{
+										"internalType": "int64",
+										"name": "price",
+										"type": "int64"
+									},
+									{
+										"internalType": "uint64",
+										"name": "conf",
+										"type": "uint64"
+									},
+									{
+										"internalType": "int32",
+										"name": "expo",
+										"type": "int32"
+									},
+									{
+										"internalType": "uint256",
+										"name": "publishTime",
+										"type": "uint256"
+									}
+								],
+								"internalType": "struct PythStructs.Price",
+								"name": "price",
+								"type": "tuple"
+							},
+							{
+								"components": [
+									{
+										"internalType": "int64",
+										"name": "price",
+										"type": "int64"
+									},
+									{
+										"internalType": "uint64",
+										"name": "conf",
+										"type": "uint64"
+									},
+									{
+										"internalType": "int32",
+										"name": "expo",
+										"type": "int32"
+									},
+									{
+										"internalType": "uint256",
+										"name": "publishTime",
+										"type": "uint256"
+									}
+								],
+								"internalType": "struct PythStructs.Price",
+								"name": "emaPrice",
+								"type": "tuple"
+							}
+						],
+						"internalType": "struct PythStructs.PriceFeed[]",
+						"name": "priceFeeds",
+						"type": "tuple[]"
+					},
+					{
+						"internalType": "uint64[]",
+						"name": "slots",
+						"type": "uint64[]"
+					}
+				],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes[]",
+						"name": "updateData",
+						"type": "bytes[]"
+					},
+					{
+						"internalType": "bytes32[]",
+						"name": "priceIds",
+						"type": "bytes32[]"
+					}
+				],
+				"name": "parseTwapPriceFeedUpdates",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "bytes32",
+								"name": "id",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "uint64",
+								"name": "startTime",
+								"type": "uint64"
+							},
+							{
+								"internalType": "uint64",
+								"name": "endTime",
+								"type": "uint64"
+							},
+							{
+								"components": [
+									{
+										"internalType": "int64",
+										"name": "price",
+										"type": "int64"
+									},
+									{
+										"internalType": "uint64",
+										"name": "conf",
+										"type": "uint64"
+									},
+									{
+										"internalType": "int32",
+										"name": "expo",
+										"type": "int32"
+									},
+									{
+										"internalType": "uint256",
+										"name": "publishTime",
+										"type": "uint256"
+									}
+								],
+								"internalType": "struct PythStructs.Price",
+								"name": "twap",
+								"type": "tuple"
+							},
+							{
+								"internalType": "uint32",
+								"name": "downSlotsRatio",
+								"type": "uint32"
+							}
+						],
+						"internalType": "struct PythStructs.TwapPriceFeed[]",
+						"name": "twapPriceFeeds",
+						"type": "tuple[]"
+					}
+				],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes[]",
+						"name": "updateData",
+						"type": "bytes[]"
+					}
+				],
+				"name": "updatePriceFeeds",
+				"outputs": [],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes[]",
+						"name": "updateData",
+						"type": "bytes[]"
+					},
+					{
+						"internalType": "bytes32[]",
+						"name": "priceIds",
+						"type": "bytes32[]"
+					},
+					{
+						"internalType": "uint64[]",
+						"name": "publishTimes",
+						"type": "uint64[]"
+					}
+				],
+				"name": "updatePriceFeedsIfNecessary",
+				"outputs": [],
+				"stateMutability": "payable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"author": "Pyth Data Association",
+			"details": "Please refer to the guidance at https://docs.pyth.network/documentation/pythnet-price-feeds/best-practices for how to consume prices safely.",
+			"events": {
+				"PriceFeedUpdate(bytes32,uint64,int64,uint64)": {
+					"details": "Emitted when the price feed with `id` has received a fresh update.",
+					"params": {
+						"conf": "Confidence interval of the given price update.",
+						"id": "The Pyth Price Feed ID.",
+						"price": "Price of the given price update.",
+						"publishTime": "Publish time of the given price update."
+					}
+				},
+				"TwapPriceFeedUpdate(bytes32,uint64,uint64,int64,uint64,uint32)": {
+					"details": "Emitted when the TWAP price feed with `id` has received a fresh update.",
+					"params": {
+						"downSlotsRatio": "Down slot ratio of the TWAP.",
+						"endTime": "End time of the TWAP.",
+						"id": "The Pyth Price Feed ID.",
+						"startTime": "Start time of the TWAP.",
+						"twapConf": "Confidence interval of the TWAP.",
+						"twapPrice": "Price of the TWAP."
+					}
+				}
+			},
+			"kind": "dev",
+			"methods": {
+				"getEmaPriceNoOlderThan(bytes32,uint256)": {
+					"details": "This function is a sanity-checked version of `getEmaPriceUnsafe` which is useful in applications that require a sufficiently-recent price. Reverts if the price wasn't updated sufficiently recently.",
+					"returns": {
+						"price": "- please read the documentation of PythStructs.Price to understand how to use this safely."
+					}
+				},
+				"getEmaPriceUnsafe(bytes32)": {
+					"details": "This function returns the same price as `getEmaPrice` in the case where the price is available. However, if the price is not recent this function returns the latest available price. The returned price can be from arbitrarily far in the past; this function makes no guarantees that the returned price is recent or useful for any particular application. Users of this function should check the `publishTime` in the price to ensure that the returned price is sufficiently recent for their application. If you are considering using this function, it may be safer / easier to use either `getEmaPrice` or `getEmaPriceNoOlderThan`.",
+					"returns": {
+						"price": "- please read the documentation of PythStructs.Price to understand how to use this safely."
+					}
+				},
+				"getPriceNoOlderThan(bytes32,uint256)": {
+					"details": "This function is a sanity-checked version of `getPriceUnsafe` which is useful in applications that require a sufficiently-recent price. Reverts if the price wasn't updated sufficiently recently.",
+					"returns": {
+						"price": "- please read the documentation of PythStructs.Price to understand how to use this safely."
+					}
+				},
+				"getPriceUnsafe(bytes32)": {
+					"details": "This function returns the most recent price update in this contract without any recency checks. This function is unsafe as the returned price update may be arbitrarily far in the past. Users of this function should check the `publishTime` in the price to ensure that the returned price is sufficiently recent for their application. If you are considering using this function, it may be safer / easier to use `getPriceNoOlderThan`.",
+					"returns": {
+						"price": "- please read the documentation of PythStructs.Price to understand how to use this safely."
+					}
+				},
+				"getTwapUpdateFee(bytes[])": {
+					"params": {
+						"updateData": "Array of price update data."
+					},
+					"returns": {
+						"feeAmount": "The required fee in Wei."
+					}
+				},
+				"getUpdateFee(bytes[])": {
+					"params": {
+						"updateData": "Array of price update data."
+					},
+					"returns": {
+						"feeAmount": "The required fee in Wei."
+					}
+				},
+				"parsePriceFeedUpdates(bytes[],bytes32[],uint64,uint64)": {
+					"details": "Reverts if the transferred fee is not sufficient or the updateData is invalid or there is no update for any of the given `priceIds` within the given time range.",
+					"params": {
+						"maxPublishTime": "maximum acceptable publishTime for the given `priceIds`.",
+						"minPublishTime": "minimum acceptable publishTime for the given `priceIds`.",
+						"priceIds": "Array of price ids.",
+						"updateData": "Array of price update data."
+					},
+					"returns": {
+						"priceFeeds": "Array of the price feeds corresponding to the given `priceIds` (with the same order)."
+					}
+				},
+				"parsePriceFeedUpdatesUnique(bytes[],bytes32[],uint64,uint64)": {
+					"details": "Reverts if the transferred fee is not sufficient or the updateData is invalid or there is no update for any of the given `priceIds` within the given time range and uniqueness condition.",
+					"params": {
+						"maxPublishTime": "maximum acceptable publishTime for the given `priceIds`.",
+						"minPublishTime": "minimum acceptable publishTime for the given `priceIds`.",
+						"priceIds": "Array of price ids.",
+						"updateData": "Array of price update data."
+					},
+					"returns": {
+						"priceFeeds": "Array of the price feeds corresponding to the given `priceIds` (with the same order)."
+					}
+				},
+				"parsePriceFeedUpdatesWithConfig(bytes[],bytes32[],uint64,uint64,bool,bool,bool)": {
+					"details": "Reverts if the transferred fee is not sufficient or the updateData is invalid or there is no update for any of the given `priceIds` within the given time range.",
+					"params": {
+						"maxAllowedPublishTime": "maximum acceptable publishTime for the given `priceIds`.",
+						"minAllowedPublishTime": "minimum acceptable publishTime for the given `priceIds`.",
+						"priceIds": "Array of price ids.",
+						"storeUpdatesIfFresh": "flag for the parse function to",
+						"updateData": "Array of price update data."
+					},
+					"returns": {
+						"priceFeeds": "Array of the price feeds corresponding to the given `priceIds` (with the same order)."
+					}
+				},
+				"parseTwapPriceFeedUpdates(bytes[],bytes32[])": {
+					"details": "Reverts if: - The transferred fee is not sufficient - The updateData is invalid or malformed - The updateData array does not contain exactly 2 updates - There is no update for any of the given `priceIds` - The time ordering between data points is invalid (start time must be before end time)",
+					"params": {
+						"priceIds": "Array of price ids to calculate TWAP for",
+						"updateData": "Array containing exactly two price updates (start and end points for TWAP calculation)"
+					},
+					"returns": {
+						"twapPriceFeeds": "Array of TWAP price feeds corresponding to the given `priceIds` (with the same order)"
+					}
+				},
+				"updatePriceFeeds(bytes[])": {
+					"details": "Reverts if the transferred fee is not sufficient or the updateData is invalid.",
+					"params": {
+						"updateData": "Array of price update data."
+					}
+				},
+				"updatePriceFeedsIfNecessary(bytes[],bytes32[],uint64[])": {
+					"details": "Reverts if update is not needed or the transferred fee is not sufficient or the updateData is invalid.",
+					"params": {
+						"priceIds": "Array of price ids.",
+						"publishTimes": "Array of publishTimes. `publishTimes[i]` corresponds to known `publishTime` of `priceIds[i]`",
+						"updateData": "Array of price update data."
+					}
+				}
+			},
+			"title": "Consume prices from the Pyth Network (https://pyth.network/).",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {
+				"getEmaPriceNoOlderThan(bytes32,uint256)": {
+					"notice": "Returns the exponentially-weighted moving average price that is no older than `age` seconds of the current time."
+				},
+				"getEmaPriceUnsafe(bytes32)": {
+					"notice": "Returns the exponentially-weighted moving average price of a price feed without any sanity checks."
+				},
+				"getPriceNoOlderThan(bytes32,uint256)": {
+					"notice": "Returns the price that is no older than `age` seconds of the current time."
+				},
+				"getPriceUnsafe(bytes32)": {
+					"notice": "Returns the price of a price feed without any sanity checks."
+				},
+				"getTwapUpdateFee(bytes[])": {
+					"notice": "Returns the required fee to update a TWAP price."
+				},
+				"getUpdateFee(bytes[])": {
+					"notice": "Returns the required fee to update an array of price updates."
+				},
+				"parsePriceFeedUpdates(bytes[],bytes32[],uint64,uint64)": {
+					"notice": "Parse `updateData` and return price feeds of the given `priceIds` if they are all published within `minPublishTime` and `maxPublishTime`. You can use this method if you want to use a Pyth price at a fixed time and not the most recent price; otherwise, please consider using `updatePriceFeeds`. This method may store the price updates on-chain, if they are more recent than the current stored prices. This method requires the caller to pay a fee in wei; the required fee can be computed by calling `getUpdateFee` with the length of the `updateData` array."
+				},
+				"parsePriceFeedUpdatesUnique(bytes[],bytes32[],uint64,uint64)": {
+					"notice": "Similar to `parsePriceFeedUpdates` but ensures the updates returned are the first updates published in minPublishTime. That is, if there are multiple updates for a given timestamp, this method will return the first update. This method may store the price updates on-chain, if they are more recent than the current stored prices."
+				},
+				"parsePriceFeedUpdatesWithConfig(bytes[],bytes32[],uint64,uint64,bool,bool,bool)": {
+					"notice": "Parse `updateData` and return price feeds of the given `priceIds` if they are all published within `minPublishTime` and `maxPublishTime,` but choose to store price updates if `storeUpdatesIfFresh`. You can use this method if you want to use a Pyth price at a fixed time and not the most recent price; otherwise, please consider using `updatePriceFeeds`. This method may store the price updates on-chain, if they are more recent than the current stored prices. This method requires the caller to pay a fee in wei; the required fee can be computed by calling `getUpdateFee` with the length of the `updateData` array. This method will eventually allow the caller to determine whether parsed price feeds should update the stored values as well."
+				},
+				"parseTwapPriceFeedUpdates(bytes[],bytes32[])": {
+					"notice": "Parse time-weighted average price (TWAP) from two consecutive price updates for the given `priceIds`. This method calculates TWAP between two data points by processing the difference in cumulative price values divided by the time period. It requires exactly two updates that contain valid price information for all the requested price IDs. This method requires the caller to pay a fee in wei; the required fee can be computed by calling `getUpdateFee` with the updateData array."
+				},
+				"updatePriceFeeds(bytes[])": {
+					"notice": "Update price feeds with given update messages. This method requires the caller to pay a fee in wei; the required fee can be computed by calling `getUpdateFee` with the length of the `updateData` array. Prices will be updated if they are more recent than the current stored prices. The call will succeed even if the update is not the most recent."
+				},
+				"updatePriceFeedsIfNecessary(bytes[],bytes32[],uint64[])": {
+					"notice": "Wrapper around updatePriceFeeds that rejects fast if a price update is not necessary. A price update is necessary if the current on-chain publishTime is older than the given publishTime. It relies solely on the given `publishTimes` for the price feeds and does not read the actual price update publish time within `updateData`. This method requires the caller to pay a fee in wei; the required fee can be computed by calling `getUpdateFee` with the length of the `updateData` array. `priceIds` and `publishTimes` are two arrays with the same size that correspond to senders known publishTime of each priceId when calling this method. If all of price feeds within `priceIds` have updated and have a newer or equal publish time than the given publish time, it will reject the transaction to save gas. Otherwise, it calls updatePriceFeeds method to update the prices."
+				}
+			},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"IPyth.sol": "IPyth"
+		},
+		"evmVersion": "paris",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"IPyth.sol": {
+			"keccak256": "0x0c15d139b1218e1117c8e7e5768af3d6e38b42967b6f86e7b3b0ecc6b0b928cc",
+			"license": "Apache-2.0",
+			"urls": [
+				"bzz-raw://d28b27be4721198b87a584f181e7870a5f4077709a68fe42e98b5c7c5e6d5dde",
+				"dweb:/ipfs/QmW6NJg4PbXyxWuZZVUuBT9tGA7cCivgGpV8KsPEKeStsY"
+			]
+		},
+		"IPythEvents.sol": {
+			"keccak256": "0x8f866571d4218d8743da47954ae5983d5d11c50f7f841f106396b6a8e8e992e6",
+			"license": "Apache-2.0",
+			"urls": [
+				"bzz-raw://b2b743a62906fd73eed9cf928438ba99c2763045a4c6a2e6d9eb423f24cf9a01",
+				"dweb:/ipfs/QmfF1i46Wj4qvQGyjLatYz4fusPyQgiqsRAZT98hpQTj7w"
+			]
+		},
+		"PythStructs.sol": {
+			"keccak256": "0x26b896eee7a436fee90c750fb85745f1a92dfc7cd4b2bb4a8077d2bd838da1dc",
+			"license": "Apache-2.0",
+			"urls": [
+				"bzz-raw://d18e510e16db28eb66ee5bc8365ea1cf8b6b599d64a47bab62c9b6dcc0f1377c",
+				"dweb:/ipfs/QmTTU18dUCBebRJPNZS5AS1r6vUtKETtdQSdNxkp1KXf8u"
+			]
+		}
+	},
+	"version": 1
+}

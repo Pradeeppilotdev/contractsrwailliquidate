@@ -1,0 +1,70 @@
+{
+	"compiler": {
+		"version": "0.8.19+commit.7dd6d404"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "bytes",
+						"name": "proof",
+						"type": "bytes"
+					},
+					{
+						"internalType": "bytes32",
+						"name": "documentHash",
+						"type": "bytes32"
+					}
+				],
+				"name": "verifyProof",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"ZKVerifier.sol": "ZKVerifier"
+		},
+		"evmVersion": "paris",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"ZKVerifier.sol": {
+			"keccak256": "0x16b04de02cfaab1e1a24db4d29a4f8d2e519181bafed20f79bb6a064c6b8eda4",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://0c07f78d404f1093991c03f65ab043692c1f2251c19b02210e57229be8882082",
+				"dweb:/ipfs/QmUTLJ3kjtuuSWdhTQ4Z7q7CnAsi88Tfd5gF4ZdBiNcjh7"
+			]
+		}
+	},
+	"version": 1
+}

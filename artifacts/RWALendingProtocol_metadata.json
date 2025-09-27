@@ -1,0 +1,231 @@
+{
+	"compiler": {
+		"version": "0.8.19+commit.7dd6d404"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_aiAgent",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "_stablecoin",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "_rwaToken",
+						"type": "address"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [],
+				"name": "MIN_LTV",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "aiAgent",
+				"outputs": [
+					{
+						"internalType": "contract AICollateralAgent",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "borrow",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "borrowedAmounts",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "rwaToken",
+				"outputs": [
+					{
+						"internalType": "contract RWAToken",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "stablecoin",
+				"outputs": [
+					{
+						"internalType": "contract IStablecoin",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"RWALendingProtocol.sol": "RWALendingProtocol"
+		},
+		"evmVersion": "paris",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"AICollateralAgent.sol": {
+			"keccak256": "0xbabfcb0f38603559e2d9829426e7732314825e3f1eab059811e660b0dee75368",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://eee9202bd2cd179dbfeaffe7eebfd4ad089642c1bd1cfa29efa9d55bc29d8af0",
+				"dweb:/ipfs/QmZ3zey6a4bAysH2cStH4R8dG6whKpfPzqJiUTko3PwWYg"
+			]
+		},
+		"ComplianceManager.sol": {
+			"keccak256": "0x90eeadcb820f0303c7b7c9203c5821a98911df635103afc0fac2507b7f736c42",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://d149331a752826e44091dea31c19cd26790feef154e6a95bbec20d3024b23d22",
+				"dweb:/ipfs/QmVVaSg5aWwcD2nrErKwNJheWqCCc9Uc8Dip3TL47smmNv"
+			]
+		},
+		"IASIOracle.sol": {
+			"keccak256": "0xc04be0d80512c9cbcf813f99553e5b0093c39b1c3bd0e68b3873c9de23f37581",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://38dd7e55ba5f5b79f2be12b61dde04b98180f2fdfad1d11d8836d14c5bcba96d",
+				"dweb:/ipfs/QmbUQE3xxaKwdAmP1r3ocXeRXxhqECkWBFY9FGf6mpHVR2"
+			]
+		},
+		"IPyth.sol": {
+			"keccak256": "0x0c15d139b1218e1117c8e7e5768af3d6e38b42967b6f86e7b3b0ecc6b0b928cc",
+			"license": "Apache-2.0",
+			"urls": [
+				"bzz-raw://d28b27be4721198b87a584f181e7870a5f4077709a68fe42e98b5c7c5e6d5dde",
+				"dweb:/ipfs/QmW6NJg4PbXyxWuZZVUuBT9tGA7cCivgGpV8KsPEKeStsY"
+			]
+		},
+		"IPythEvents.sol": {
+			"keccak256": "0x8f866571d4218d8743da47954ae5983d5d11c50f7f841f106396b6a8e8e992e6",
+			"license": "Apache-2.0",
+			"urls": [
+				"bzz-raw://b2b743a62906fd73eed9cf928438ba99c2763045a4c6a2e6d9eb423f24cf9a01",
+				"dweb:/ipfs/QmfF1i46Wj4qvQGyjLatYz4fusPyQgiqsRAZT98hpQTj7w"
+			]
+		},
+		"IdentityRegistry.sol": {
+			"keccak256": "0xf9c19abac96c21e707ac91dcc38919014e41ce700069aa037bb2d442faad2f4d",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://668fff34c7f2ee297f723c6f28be77f164d9d2c13744e22502ae9edfdff46f7a",
+				"dweb:/ipfs/QmVxk6y8qFXuZuLR7Fi93AK4aoSJM9BtuFn66mZMBQ3SP4"
+			]
+		},
+		"PythStructs.sol": {
+			"keccak256": "0x26b896eee7a436fee90c750fb85745f1a92dfc7cd4b2bb4a8077d2bd838da1dc",
+			"license": "Apache-2.0",
+			"urls": [
+				"bzz-raw://d18e510e16db28eb66ee5bc8365ea1cf8b6b599d64a47bab62c9b6dcc0f1377c",
+				"dweb:/ipfs/QmTTU18dUCBebRJPNZS5AS1r6vUtKETtdQSdNxkp1KXf8u"
+			]
+		},
+		"RWADocumentVault.sol": {
+			"keccak256": "0x2b2fe561c8defbe6dc63e1d8ef0404622ea39884c95442f736a9c691c8d1d3f9",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://73ebe5c784619c1f80db8467b72b09f30b9a11a250771c3d254ca5217f1aa1a6",
+				"dweb:/ipfs/QmdnspRvGL9fZWSULcdrW2MFtqAoGBuTsehnvk5ooVNb5L"
+			]
+		},
+		"RWALendingProtocol.sol": {
+			"keccak256": "0x77669450497c6d53105704da1aff0c16bd080c0cd3b32174ea9b902777470e9b",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://a2232ab9d05dc1938b5817ee8e58beade161d89b9d87fc26524be38d64232014",
+				"dweb:/ipfs/QmPQT93KVYADJBd1Qhd8QdpgjsiuvVHUMtkQNmadAfEJzA"
+			]
+		},
+		"RWAToken.sol": {
+			"keccak256": "0xcb05c90b2168228ed0daeb6d912e4f568d2d3ab2510e00c3d8f168447e1bcd27",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://b77eb12a5a5d2280cb5ab5cc0ccb78fa3bab2ada50806c32673facd9524f363f",
+				"dweb:/ipfs/QmNPJEQDvTHKzJXYpmiE2gBT6DBBsriYUN7NvUAgSrwgFu"
+			]
+		},
+		"ZKVerifier.sol": {
+			"keccak256": "0x16b04de02cfaab1e1a24db4d29a4f8d2e519181bafed20f79bb6a064c6b8eda4",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://0c07f78d404f1093991c03f65ab043692c1f2251c19b02210e57229be8882082",
+				"dweb:/ipfs/QmUTLJ3kjtuuSWdhTQ4Z7q7CnAsi88Tfd5gF4ZdBiNcjh7"
+			]
+		}
+	},
+	"version": 1
+}
